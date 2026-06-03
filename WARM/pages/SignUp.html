@@ -1,0 +1,110 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css" media="only screen and (min-width:600px)">
+    <link rel="stylesheet" href="../css/mobileStyle.css" media="only screen and (max-width:600px)">
+    <link rel="icon" href="../assets/images/LOGO.png">
+    <title>SignUp | WARM</title>
+</head>
+
+<body>
+    <main>
+
+        <div class="signup-container">
+            <div class="illustration">
+            </div>
+            <div class="signup-form-container">
+                <form action="">
+                    <fieldset>
+                        <legend>Sign Up</legend>
+                        <label class="heading" for="username">Username</label>
+                        <input type="text" id="username" name="Username" class="put" required>
+                        <br>
+                        <label class="heading" for="email">E-mail</label>
+                        <input type="email" id="email" name="e-mail" class="put" required>
+                        <br>
+                        <label class="heading" for="password">Password</label>
+                        <input type="password" id="password" name="Password" class="put" required>
+                        <br>
+                        <label class="heading" for="confirm">Confirm Password</label>
+                        <input type="password" id="confirm" name="Password" class="put" required>
+                        <br>
+                        <button type="submit" class="submit-button" onclick="submitForm(event)">Sign Up</button>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+        <script>
+            function submitForm(event) {
+                event.preventDefault();
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("password").value;
+                const confirmPassword = document.getElementById("confirm").value;
+
+                if (password != confirmPassword) {
+                    alert("Password Mismatch!");
+                    return;
+                }
+                if (!username || !password || !confirmPassword) {
+                    alert("Missing Input!");
+                } else {
+                    localStorage.setItem("username", username);
+                    window.location.href = "home.html";
+                }
+            }
+        </script>
+    </main>
+    <footer>
+        <table id="footer-table">
+            <tr>
+                <td id="footer-contact-info">
+                    <h3>Contact Info</h3>
+                    <p>Telephone: <a href="tel:76592763">+961 76 592 763</a> &nbsp; <a href="tel:70347682">+961 70 347
+                            682</a></p>
+                    <p>E-mail: <a href="mailto:warm3755@gmail.com">WARM@gmail.com</a></p>
+                </td>
+                <td id="footer-dicover-more">
+                    <h3>Discover More</h3>
+                    <p><a href="AboutUs.html">About Us</a></p>
+                </td>
+                <td id="footer-get-benefited">
+                    <h3>Get Benefited From</h3>
+                    <p><a href="IndividiualInitiatives.html">Individual Initiatives</a></p>
+                    <p><a href="rent.html">Rent Houses</a></p>
+                </td>
+                <td id="footer-guideliness">
+                    <h3>Guidelines</h3>
+                    <p><a href="help.html" target="_blank">In Need For Help?</a></p>
+                    <p><a href="RentOut.html" target="_blank">Want to Rent Out?</a></p>
+                    <p><a href="testimonial.html" target="_blank">Want To Share A Testimonial?</a></p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-logo">
+                    <img src="../assets/images/LOGO.png" alt="LOGO" width="150" height="150">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-copyright">
+                    <p>&copy; WARM 2024. All Rights Reserved.</p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-social-links">
+                    <a href="https://www.facebook.com/share/1DnEwRhPGP/"><img src="../assets/images/facebook.png" alt="facebook"
+                            width="30" height="30"></a>
+                    <a href="https://x.com/WARM_2024"><img src="../assets/images/X.png" alt="X" width="30" height="30"></a>
+                    <a href="https://www.youtube.com/@WAR_AID_RELIEF_MISSION"><img src="../assets/images/youtube.png"
+                            alt="youtube" width="30" height="30"></a>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+
+</html>
+
+```

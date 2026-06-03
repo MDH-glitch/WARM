@@ -1,0 +1,188 @@
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css" media="only screen and (min-width:600px)">
+    <link rel="stylesheet" href="../css/mobileStyle.css" media="only screen and (max-width:600px)">
+    <link rel="icon" href="../assets/images/LOGO.png">
+    <title>Register | WARM</title>
+</head>
+
+<body>
+
+    <div id="rentout-body-contanier">
+
+        <main>
+            <div id="signup-logo">
+                <img src="../assets/images/LOGO.png" alt="LOGO">
+            </div>
+            <div id="rentout-form">
+                <form action="" id="house-form">
+                    <fieldset>
+                        <legend>Register The House You Want to Rent Out Here.</legend>
+                        <label class="heading">Full Name:</label>
+                        <input type="text" name="name" id="name" required> <br>
+
+                        <label class="heading">Select Gender :</label>
+                        <br>
+                        <label for="male">Male</label>
+                        <input type="radio" name="gender" id="male" value="male">
+                        <label for="female">Female</label>
+                        <input type="radio" name="gender" id="female" value="female">
+                        <br>
+
+                        <label class="heading">Phone Number: </label>
+                        <input type="text" id="phone" name="phone" required> <br>
+
+                        <label class="heading">Property Address:</label>
+                        <input type="text" id="address" name="address" required><br>
+
+                        <label class="heading">Type of Property:</label> <br>
+                        <select name="property_type" id="type" required>
+                            <option class="selectedType" value="Apartment">Apartment</option>
+                            <option class="selectedType" value="Villa">Villa</option>
+                            <option class="selectedType" value="Shared Acommadation">Shared Acommadation</option>
+                        </select><br>
+
+                        <label class="heading">Number of Bedrooms:</label>
+                        <input type="text" id="bedrooms" name="bedrooms" required><br>
+
+                        <label class="heading">Number of Bathrooms:</label>
+                        <input type="text" id="bathrooms" name="bathrooms" required>
+
+                        <label class="heading">Additional Facilities:</label>
+                        <label class="heading">Terrace</label>
+                        <input type="checkbox" id="Terrace" name="terrace" value="Terrace">
+                        <label class="heading">Swimming Pool</label>
+                        <input type="checkbox" id="pool" name="Swimming Pool" value="Swimming Pool">
+                        <label class="heading">Garden</label>
+                        <input type="checkbox" id="garden" name="garden" value="Garden">
+
+                        <label class="heading">Rental Price (per month):</label>
+                        <input type="text" id="price" name="price" required><br>
+
+                        <input type="submit" value="Submit" id="submit" onclick="getInfo(event)">
+                    </fieldset>
+
+
+                </form>
+            </div>
+            <script>
+                function getInfo(event) {
+                    event.preventDefault();
+                    class House {
+                        constructor(name, phone, address, type, bedrooms, bathrooms, price, ownerGender, facilities) {
+                            this.name = name;
+                            this.phone = phone;
+                            this.address = address;
+                            this.type = type;
+                            this.bedrooms = bedrooms;
+                            this.bathrooms = bathrooms;
+                            this.price = price;
+                            this.ownerGender = ownerGender;
+                            this.facilities = facilities;
+                        }
+                    }
+
+                    const name = document.getElementById("name").value;
+                    const phone = document.getElementById("phone").value;
+                    const address = document.getElementById("address").value;
+                    const type = document.getElementById("type").value;
+                    const bedrooms = document.getElementById("bedrooms").value;
+                    const bathrooms = document.getElementById("bathrooms").value;
+                    const price = document.getElementById("price").value;
+                    // to get the selected gender
+                    const gender = document.querySelector('input[type="radio"]:checked');
+                    const genderValue = gender ? gender.value : "";
+                    // to get the selected facilities
+                    const facilities = document.querySelectorAll('input[type="checkbox"]:checked');
+                    const facilitiesArray = [];
+                    for (let facility of facilities) {
+                        facilitiesArray.push(facility.value);
+                    }
+                    // Save to localStorage
+                    const newHouse = new House(name, phone, address, type, bedrooms, bathrooms, price, genderValue, facilitiesArray);
+                    const savedHouses = JSON.parse(localStorage.getItem("houses")) || [];
+                    savedHouses.push(newHouse);
+                    localStorage.setItem("houses", JSON.stringify(savedHouses));
+                    if (!name) {
+                        alert("Please enter your Name.");
+                    } else if (!phone) {
+                        alert("Please enter your Phone Number.");
+                    } else if (!address) {
+                        alert("Please enter the Address.");
+                    } else if (!type) {
+                        alert("Please select the House Type.");
+                    } else if (!bedrooms) {
+                        alert("Please enter the number of Bedrooms.");
+                    } else if (!bathrooms) {
+                        alert("Please enter the number of Bathrooms.");
+                    } else if (!price) {
+                        alert("Please enter the Rent Price.");
+                    } else if (!gender) {
+                        alert("Please select the Owner's Gender.");
+                    } else if (!facilities || facilities.length === 0) {
+                        alert("Please select at least one Facility.");
+                    } else {
+                        window.location.href = 'rent.html';
+                    }
+
+
+                };
+
+            </script>
+        </main>
+    </div>
+    <footer>
+        <table id="footer-table">
+            <tr>
+                <td id="footer-contact-info">
+                    <h3>Contact Info</h3>
+                    <p>Telephone: <a href="tel:76592763">+961 76 592 763</a> &nbsp; <a href="tel:70347682">+961 70 347
+                            682</a></p>
+                    <p>E-mail: <a href="mailto:warm3755@gmail.com">WARM@gmail.com</a></p>
+                </td>
+                <td id="footer-dicover-more">
+                    <h3>Discover More</h3>
+                    <p><a href="AboutUs.html">About Us</a></p>
+                </td>
+                <td id="footer-get-benefited">
+                    <h3>Get Benefited From</h3>
+                    <p><a href="IndividiualInitiatives.html">Individual Initiatives</a></p>
+                    <p><a href="rent.html">Rent Houses</a></p>
+                </td>
+                <td id="footer-guideliness">
+                    <h3>Guidelines</h3>
+                    <p><a href="help.html" target="_blank">In Need For Help?</a></p>
+                    <p><a href="RentOut.html" target="_blank">Want to Rent Out?</a></p>
+                    <p><a href="testimonial.html" target="_blank">Want To Share A Testimonial?</a></p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-logo">
+                    <img src="../assets/images/LOGO.png" alt="LOGO" width="150" height="150">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-copyright">
+                    <p>&copy; WARM 2024. All Rights Reserved.</p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-social-links">
+                    <a href="https://www.facebook.com/share/1DnEwRhPGP/"><img src="../assets/images/facebook.png" alt="facebook"
+                            width="30" height="30"></a>
+                    <a href="https://x.com/WARM_2024"><img src="../assets/images/X.png" alt="X" width="30" height="30"></a>
+                    <a href="https://www.youtube.com/@WAR_AID_RELIEF_MISSION"><img src="../assets/images/youtube.png"
+                            alt="youtube" width="30" height="30"></a>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+
+</html>
+
+```

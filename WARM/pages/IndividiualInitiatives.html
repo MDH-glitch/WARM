@@ -1,0 +1,458 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individiual Initiatives | WARM</title>
+    <link rel="stylesheet" href="../css/styles.css" media="only screen and (min-width:600px)">
+    <link rel="stylesheet" href="../css/mobileStyle.css" media="only screen and (max-width:600px)">
+    <link rel="icon" href="../assets/images/LOGO.png">
+
+    <style>
+        #searchInput {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: 2px solid orange;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgb(221, 112, 10);
+            background-color: #fff7f7;
+            color: #333;
+            margin-top: 50px;
+        }
+
+        #searchInput:focus {
+            border-color: orange;
+            box-shadow: 0 0 15px rgba(255, 175, 105, 0.927);
+            background-color: #fff;
+        }
+
+        #searchInput::placeholder {
+            color: orange;
+            font-style: italic;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        #searchInput::before {
+            position: absolute;
+            left: 15px;
+            font-size: 20px;
+            color: orange;
+            pointer-events: none;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .like-section {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .like-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .like-btn:hover {
+            background-color: #cc0000;
+        }
+
+        .like-count {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-container animate__animated animate__fadeInDown animate__duration-0.1s">
+        <nav>
+            <a href="home.html"><img src="../assets/images/LOGO.png" alt="LOGO"></a>
+            <ul>
+                <li><a href="IndividiualInitiatives.html">Individual Initiatives <span id="v">∨</span></a>
+                    <div class="nav-box">
+                        <ul>
+                            <li><a href="IndividiualInitiatives.html #food-clothesSection">Food - Clothes</a></li>
+                            <li><a href="IndividiualInitiatives.html #medical-aidSection">Medical - Aid</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="RentOut.html">List Your Property</a></li>
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="SignUp.html"><span class="signup">
+                            <div>
+                                <button class="btn-1">
+                                    <div class="original">Signup</div>
+                                    <div class="letters">
+                                        <span>S</span>
+                                        <span>I</span>
+                                        <span>G</span>
+                                        <span>N</span>
+                                        <span>U</span>
+                                        <span>P</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </span></a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="header-container">
+        <header>
+            <div class="header-text">
+                <h1>Individual Initiatives</h1>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="aboutus-descriptions">
+            <p>In times of crisis, individuals often step forward to make a difference. Here, we celebrate the
+                efforts of
+                remarkable people who have dedicated their time and resources to helping those in need. Explore
+                their
+                stories and get inspired.</p>
+            <p>These are individuals who are ready to offer support whenever you need it. You can reach them through
+                their social media platforms listed below.</p>
+            <dl>
+                <dt>Food and Clothes Distribution :</dt>
+                <dd>
+                    <ul>
+                        <li>Hasan Raad</li>
+                        <li>Sara Kassir</li>
+                        <li>Leah Hamzeh</li>
+                        <li>Bob Harkal</li>
+                    </ul>
+                </dd>
+                <dt>Medical Aid :</dt>
+                <dd>
+                    <ul>
+                        <li>Dr Wassim Elsayed</li>
+                        <li>Sarah Rislane</li>
+                    </ul>
+                </dd>
+
+            </dl>
+        </div>
+        <div class="ind-body">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search initiatives..." onkeyup="filterInitiatives()">
+            </div>
+            <script>
+                function filterInitiatives() {
+                    let input = document.getElementById("searchInput").value.toLowerCase();
+                    let initiatives = document.querySelectorAll(".card__article");
+                    let found = false;
+
+                    initiatives.forEach(article => {
+                        let name = article.querySelector(".card__description").textContent.toLowerCase();
+
+                        if (name.includes(input)) {
+                            article.style.display = "block";
+                            if (!found) {
+                                article.scrollIntoView({ behavior: "smooth", block: "start" });
+                                found = true;
+                            }
+                        } else {
+                            article.style.display = "none";
+                        }
+                    });
+                }
+            </script>
+            <div class="container">
+                <div class="dis-type">
+                    <h2><span id="dash">-</span> Food and Clothes Distribution :</h2>
+                </div>
+                <div class="card__container">
+                    <article class="card__article">
+                        <img src="../assets/images/hasan raad.jpg" alt="image" class="card__img">
+
+                        <div class="card__data">
+                            <span class="card__description">Hasan Raad : Influencer</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/hasanraad4?igsh=c3h4dHRlN2h6aGJp"
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                    <a href="https://www.facebook.com/share/w8xEykPbCDBjRoAQ/"><img
+                                            src="../assets/images/facebook.png" width="50" height="50"></a>
+                                    <a href="https://x.com/hasanraad4?t=QXZ-CZB6OtcW8Fs1jqoh0A&s=09"><img
+                                            src="../assets/images/X.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Hasan Raad, a well-known influencer on social media, demonstrated remarkable
+                                    leadership
+                                    during Lebanon's challenging times.<br>2. He brought together a group of fellow
+                                    influencers
+                                    to launch a collective effort to support those in need.<br>3. Their initiative
+                                    involved
+                                    distributing essential items such as food, clothing, sleeping mattresses, and
+                                    pillows to
+                                    affected families.</p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="card__article">
+                        <img src="../assets/images/Sara kassir.jpg" alt="image" class="card__img">
+
+                        <div class="card__data">
+                            <span class="card__description">Sara Kassir: Actress</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/sarah_kassir?igsh=ZWplNTFwZ3ljbzZ5"
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                    <a href="https://www.facebook.com/sara.kasir?mibextid=ZbWKwL"><img
+                                            src="../assets/images/facebook.png" width="50" height="50"></a>
+                                    <a href="https://x.com/sarakasir?t=_wSaFxCo9YSewBYSpbKeig&s=09"><img
+                                            src="../assets/images/X.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Sara Kassir, a talented actress, director, influencer, and university professor,
+                                    demonstrated compassion and resilience during the war.<br>2. She took individual
+                                    initiative
+                                    and collaborated with local stores to help those in need.<br>3. She organized and
+                                    distributed over 10,000 clothing items to families affected by the crisis. </p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card__article">
+                        <img src="../assets/images/Leah Hamzeh.jpg" alt="image" class="card__img">
+
+                        <div class="card__data">
+                            <span class="card__description">Leah Hamzeh: Influencer</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/leahhamzeh?igsh=MW54bWxxN2dqdHgyeg=="
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                    <a href="https://www.facebook.com/leah.hamzeh.58?mibextid=ZbWKwL"><img
+                                            src="../assets/images/facebook.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Leah Hamzeh, a prominent influencer with over 10 million followers, took
+                                    meaningful action
+                                    during a crisis.<br>2. She organized and distributed food to individuals displaced
+                                    from
+                                    their homes.<br>3. Her efforts focused on helping those taking refuge in schools.
+                                </p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card__article">
+                        <img src="../assets/images/bob harkal.jpg" alt="image" class="card__img">
+
+                        <div class="card__data">
+                            <span class="card__description">Bob Harkal: Video Creator</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/bob_harkal?igsh=Ym42bDJ3dHI2amZu"
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                    <a href="https://www.facebook.com/profile.php?id=61555587546296&mibextid=ZbWKwL"><img
+                                            src="../assets/images/facebook.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Bob Harkal, a prominent social media figure, stepped up during Lebanon's crisis to
+                                    help
+                                    struggling families.<br>2. He joined forces with other influencers to lead relief
+                                    efforts.<br>3. They distributed necessities like food, clothing, and bedding,
+                                    offering
+                                    support to those most affected. </p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="dis-type">
+                    <h2><span id="dash">-</span> Medical Aid :</h2>
+                </div>
+                <div class="card__container">
+                    <article class="card__article">
+                        <img src="../assets/images/dr wass.jpg" alt="image" class="card__img">
+                        <div class="card__data">
+                            <span class="card__description">Dr Wassim Elsayed: Orthodontist</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/doctor_wass?igsh=dWE1dTl3ODNkZmZi"
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                    <a href="https://www.facebook.com/drwassimelsayed?mibextid=ZbWKwL"><img
+                                            src="../assets/images/facebook.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Dr. Wassim Elsayed, known as Dr. Wass, is a compassionate orthodontist who
+                                    supported his
+                                    community during the war.<br>2. He opened his clinic to patients free of charge
+                                    and
+                                    coordinated with other orthodontists in safer areas for complimentary
+                                    care.<br>3.
+                                    Through
+                                    his initiative, he provided essential dental treatment to many, demonstrating
+                                    selflessness
+                                    and solidarity during a time of great need. </p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card__article">
+                        <img src="../assets/images/pharmacist sara.jpg" alt="image" class="card__img">
+
+                        <div class="card__data">
+                            <span class="card__description">Sarah Rislane: Pharmacist</span>
+                            <h2 class="card__title">
+                                <div class="social_links">
+                                    <a href="https://www.instagram.com/sarahrislane?igsh=MTcyamI5a3RiZGwzNQ=="
+                                        target="_blank"><img src="../assets/images/instagram.png" width="50" height="50"></a>
+                                </div>
+                            </h2>
+                            <details>
+                                <summary>Read More</summary>
+                                <p>1. Sara Rislane, a dedicated pharmacist, played a crucial role in supporting her
+                                    community
+                                    during the war.<br>2. She distributed essential medicines, focusing on elderly
+                                    individuals
+                                    who were most vulnerable.<br>3. Her efforts were especially prominent in
+                                    schools,
+                                    texting
+                                    people received the care they needed. </p>
+                            </details>
+                            <div class="like-section">
+                                <button class="like-btn">❤️ Like</button>
+                                <span class="like-count">0</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+
+        <br>
+        <div id="video-section">
+            <div id="video-floatleft">
+                <p><b>Click on the video below to explore some of the initiatives' impactful work and dedicated
+                        efforts
+                        to
+                        lend a helping hand to those in need.</b></p>
+            </div>
+            <div id="video-floatright">
+            </div><video width="400" height="360" controls poster="../assets/images/poster.jpg">
+                <source src="images/Initiatives video.mp4">
+
+            </video>
+        </div>
+        <div id="thanks-statement">
+            <p>We thank every individual for their selfless contributions to supporting war-affected communities.
+                Together,
+                we make a difference!</p>
+        </div>
+
+        <script>
+            document.querySelectorAll(".like-btn").forEach((button) => {
+                button.addEventListener("click", function () {
+                    let countSpan = this.nextElementSibling;
+                    let count = parseInt(countSpan.textContent);
+
+                    count++;
+                    countSpan.textContent = count;
+                });
+            });
+
+        </script>
+
+    </main>
+    <footer>
+        <table id="footer-table">
+            <tr>
+                <td id="footer-contact-info">
+                    <h3>Contact Info</h3>
+                    <p>Telephone: <a href="tel:76592763">+961 76 592 763</a> &nbsp; <a href="tel:70347682">+961 70 347
+                            682</a></p>
+                    <p>E-mail: <a href="mailto:warm3755@gmail.com">WARM@gmail.com</a></p>
+                </td>
+                <td id="footer-dicover-more">
+                    <h3>Discover More</h3>
+                    <p><a href="AboutUs.html">About Us</a></p>
+                </td>
+                <td id="footer-get-benefited">
+                    <h3>Get Benefited From</h3>
+                    <p><a href="IndividiualInitiatives.html">Individual Initiatives</a></p>
+                    <p><a href="rent.html">Rent Houses</a></p>
+                </td>
+                <td id="footer-guideliness">
+                    <h3>Guidelines</h3>
+                    <p><a href="help.html" target="_blank">In Need For Help?</a></p>
+                    <p><a href="RentOut.html" target="_blank">Want to Rent Out?</a></p>
+                    <p><a href="testimonial.html" target="_blank">Want To Share A Testimonial?</a></p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-logo">
+                    <img src="../assets/images/LOGO.png" alt="LOGO" width="150" height="150">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-copyright">
+                    <p>&copy; WARM 2024. All Rights Reserved.</p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-social-links">
+                    <a href="https://www.facebook.com/share/1DnEwRhPGP/"><img src="../assets/images/facebook.png" alt="facebook"
+                            width="30" height="30"></a>
+                    <a href="https://x.com/WARM_2024"><img src="../assets/images/X.png" alt="X" width="30" height="30"></a>
+                    <a href="https://www.youtube.com/@WAR_AID_RELIEF_MISSION"><img src="../assets/images/youtube.png"
+                            alt="youtube" width="30" height="30"></a>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+
+</html>

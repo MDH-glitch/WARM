@@ -1,0 +1,284 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="C:\Users\User\Desktop\WARM\css\styles.css" media="only screen and (min-width:600px)">
+    <link rel="stylesheet" href="css/mobileStyle.css" media="only screen and (max-width:600px)">
+    <link rel="icon" href="images/LOGO.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <title>Home | WARM</title>
+    <style>
+        #welcoming{
+            position: absolute;
+            font-size: 2.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            transform: translateX(-50%);
+            top: -60;
+            left: 50%;
+        }
+        #welcoming h2 {
+            font-family: 'Snell Roundhand', 'Dancing Script', 'Parisienne', cursive;
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(90deg, white, white);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            width: 0;
+            white-space: nowrap;
+            animation: smoothWrite 5s ease forwards;
+        }
+
+        @keyframes smoothWrite {
+            0% {
+                width: 0;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav-container animate__animated animate__fadeInDown animate__duration-0.1s">
+        <nav>
+            <a href="home.html"><img src="C:\Users\User\Desktop\WARM\assets\images\LOGO.png" alt="LOGO"></a>
+            <ul>
+                <li><a href="IndividiualInitiatives.html">Individual Initiatives <span id="v">∨</span></a>
+                    <div class="nav-box">
+                        <ul>
+                            <li><a href="IndividiualInitiatives.html #food-clothesSection">Food - Clothes</a></li>
+                            <li><a href="IndividiualInitiatives.html #medical-aidSection">Medical - Aid</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="RentOut.html">List Your Property</a></li>
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="SignUp.html"><span class="signup">
+                            <div>
+                                <button class="btn-1">
+                                    <div class="original">Signup</div>
+                                    <div class="letters">
+                                        <span>S</span>
+                                        <span>I</span>
+                                        <span>G</span>
+                                        <span>N</span>
+                                        <span>U</span>
+                                        <span>P</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </span></a></li>
+            </ul>
+        </nav>
+    </div>
+    <div id="header-container-home"
+        class="animate__animated animate__FadeInLeft animate__delay-0.5s animate__duration-0.3s">
+        <div id="welcoming"></div>
+        <header>
+            <h1 class="animate__animated animate__FadeInLeft animate__delay-1s"><span id="W">W<span
+                        class="rest">ar</span></span><br><span id="A">A<span class="rest">id</span></span><br>
+                <span id="R">R<span class="rest">elief</span></span>
+                <br><span id="M">M<span class="rest">ission</span></span>
+            </h1>
+        </header>
+        <script>
+            localStorage.clear();
+            const welcoming = document.getElementById("welcoming");
+            const username = localStorage.getItem("username") || "There";
+            const welcomeName = document.createElement("h2");
+            welcomeName.innerHTML = `Hello ${username}!`;
+            welcoming.appendChild(welcomeName);
+        </script>
+    </div>
+    <div class="wrapper">
+        <div class="main-container">
+            <main>
+                <div id="intro-img">
+                    <img src="C:\Users\User\Desktop\WARM\assets\images\flag.jpg" alt="flag" id="first">
+                    <br>
+                    <img src="C:\Users\User\Desktop\WARM\assets\images\helpingchildren.jpeg" alt="children" id="second">
+                </div>
+                <div id="introduction">
+                    <div id="intro-title">
+                        <h1><span id="dash">-</span>WARM</h1>
+                        <h3>WHAT IS WARM?</h3>
+                    </div>
+                    <div id="intro-description">
+                        <p>The War Aid Relief Mission (WARM) is a Lebanese humanitarian platform committed to supporting
+                            the
+                            Lebanese community that was devastated by the impacts of war and conflict. Founded with a
+                            vision
+                            of
+                            providing life-saving assistance and long-term support, WARM is a platform in which
+                            essential
+                            services such as medical aid, food distribution, and shelter to displaced and vulnerable
+                            populations
+                            are offered. Rooted in Lebanon's history of resilience and solidarity, WARM connects the
+                            people
+                            in
+                            dire need during war to the donors through:</p>
+                    </div>
+                    <ul>
+                        <div id="intro-list-items">
+                            <li>Connecting People To Others Who Want To Rent Out Their Houses</li>
+                            <li>Sharing Latest News About Initiatives</li>
+                            <li>Individiual Initiatives</li>
+                        </div>
+                    </ul>
+                    <div id="table-container-home">
+                        <h3>ACHIEVEMENTS</h3>
+                        <table border="2px">
+                            <div class="table-rows">
+                                <tr>
+                                    <div class="table-columns">
+                                        <td>Party</td>
+                                        <td>Type of Distribution</td>
+                                        <td>Number of Initiatives</td>
+                                        <td>Number of People Helped</td>
+                                    </div>
+                                </tr>
+                            </div>
+                            <div class="table-rows">
+                                <tr>
+                                    <div class="table-columns">
+                                        <td rowspan="3">Individuals</td>
+                                        <td>Medical Aid</td>
+                                        <td>25</td>
+                                        <td>3,000+</td>
+                                    </div>
+                                </tr>
+                            </div>
+                            <div class="table-rows">
+                                <tr>
+                                    <div class="table-columns">
+                                        <td>Food Distribution</td>
+                                        <td>60</td>
+                                        <td>5,000+</td>
+                                    </div>
+                                </tr>
+                            </div>
+                            <div class="table-rows">
+                                <tr>
+                                    <div class="table-columns">
+                                        <td>Clothes Distribution</td>
+                                        <td>45</td>
+                                        <td>2,000+</td>
+                                    </div>
+                                </tr>
+                            </div>
+                        </table>
+                    </div>
+                    <div id="readmore">
+                        <a href="AboutUs.html">Read More</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- NEWS -->
+        <h1><span id="dash">-</span>Latest WARM News</h1>
+        <div class="news-container">
+            <input type="radio" name="slide" id="c1" checked>
+            <label for="c1" class="news-card">
+                <div class="row">
+                    <div class="icon">1</div>
+                    <div class="description">
+                        <h4>Maya El Khoury</h4>
+                        <a href="MayaElkhoury.html">Maya El Khoury’s Initiative: 5000 Blankets for Displaced
+                            Families</a>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c2">
+            <label for="c2" class="news-card">
+                <div class="row">
+                    <div class="icon">2</div>
+                    <div class="description">
+                        <h4>Wa Ta'wanu Association</h4>
+                        <a href="AndCollaborate.html">Wa Ta'wanu Association: Supporting Families Returning to Their
+                            Homes in the South</a>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c3">
+            <label for="c3" class="news-card">
+                <div class="row">
+                    <div class="icon">3</div>
+                    <div class="description">
+                        <h4>achievement</h4>
+                        <a href="peopleHelped.html">A Milestone In Nutritional Aid</a>
+                    </div>
+                </div>
+            </label>
+            <input type="radio" name="slide" id="c4">
+            <label for="c4" class="news-card">
+                <div class="row">
+                    <div class="icon">4</div>
+                    <div class="description">
+                        <h4>Sarah Kassir</h4>
+                        <a href="SaraKassir.html">organizing
+                            and distributing over 10,000 clothing items to families affected by the crisis.</a>
+                    </div>
+                </div>
+            </label>
+        </div>
+        <div id="video-warm">
+            <video controls autoplay muted loop>
+                <source src="C:\Users\User\Desktop\WARM\assets\images\logoreveal.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+    <footer>
+        <table id="footer-table">
+            <tr>
+                <td id="footer-contact-info">
+                    <h3>Contact Info</h3>
+                    <p>Telephone:<a href="tel:76592763">+961 76 592 763</a> &nbsp; <a href="tel:70347682">+961 70 347
+                            682</a></p>
+                    <p>E-mail: <a href="mailto:warm3755@gmail.com">WARM@gmail.com</a></p>
+                </td>
+                <td id="footer-dicover-more">
+                    <h3>Discover More</h3>
+                    <p><a href="AboutUs.html">About Us</a></p>
+                </td>
+                <td id="footer-get-benefited">
+                    <h3>Get Benefited From</h3>
+                    <p><a href="IndividiualInitiatives.html">Individual Initiatives</a></p>
+                    <p><a href="rent.html">Rent Houses</a></p>
+                </td>
+                <td id="footer-guideliness">
+                    <h3>Guidelines</h3>
+                    <p><a href="help.html" target="_blank">In Need For Help?</a></p>
+                    <p><a href="RentOut.html" target="_blank">Want to Rent Out?</a></p>
+                    <p><a href="testimonial.html" target="_blank">Want To Share A Testimonial?</a></p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-logo">
+                    <img src="C:\Users\User\Desktop\WARM\assets\images\LOGO.png" alt="LOGO" width="150" height="150">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-copyright">
+                    <p>&copy; WARM 2024. All Rights Reserved.</p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-social-links">
+                    <a href="https://www.facebook.com/share/1DnEwRhPGP/"><img src="C:\Users\User\Desktop\WARM\assets\images\facebook.png" alt="facebook"
+                            width="30" height="30"></a>
+                    <a href="https://x.com/WARM_2024"><img src="C:\Users\User\Desktop\WARM\assets\images\X.png" alt="X" width="30" height="30"></a>
+                    <a href="https://www.youtube.com/@WAR_AID_RELIEF_MISSION"><img src="C:\Users\User\Desktop\WARM\assets\images\youtube.png"
+                            alt="youtube" width="30" height="30"></a>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+
+</html>

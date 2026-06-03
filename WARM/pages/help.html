@@ -1,0 +1,241 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/styles.css" media="only screen and (min-width:600px)">
+    <link rel="stylesheet" href="../css/mobileStyle.css" media="only screen and (max-width:600px)">
+    <link rel="icon" href="../assets/images/LOGO.png">
+    <title>Need A Help | WARM</title>
+
+    <style>
+        .dark-mode {
+            background-color: black;
+            color: white;
+        }
+
+        .dark-mode .aboutus-descriptions {
+            background-color: black;
+            color: white;
+        }
+
+        .dark-mode .aboutus-titles {
+            background-color: black;
+            color: white;
+        }
+
+        .dark-mode .features-list {
+            background-color: black;
+            color: white;
+        }
+
+        #themeToggle {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            margin: 30px;
+        }
+
+        #themeToggle:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        #themeToggle:active {
+            background-color: #387d3b;
+            transform: translateY(2px);
+        }
+
+        #themeToggle:focus {
+            outline: none;
+        }
+
+        #themeToggle span {
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .dark-mode #themeToggle span {
+            transform: rotate(180deg);
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="nav-container animate__animated animate__fadeInDown animate__duration-0.1s">
+        <nav>
+            <a href="home.html"><img src="../assets/images/LOGO.png" alt="LOGO"></a>
+            <ul>
+                <li><a href="IndividiualInitiatives.html">Individual Initiatives <span id="v">∨</span></a>
+                    <div class="nav-box">
+                        <ul>
+                            <li><a href="IndividiualInitiatives.html #food-clothesSection">Food - Clothes</a></li>
+                            <li><a href="IndividiualInitiatives.html #medical-aidSection">Medical - Aid</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="RentOut.html">List Your Property</a></li>
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="SignUp.html"><span class="signup">
+                            <div>
+                                <button class="btn-1">
+                                    <div class="original">Signup</div>
+                                    <div class="letters">
+                                        <span>S</span>
+                                        <span>I</span>
+                                        <span>G</span>
+                                        <span>N</span>
+                                        <span>U</span>
+                                        <span>P</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </span></a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="header-container">
+        <header>
+            <div class="header-text">
+                <h1>In Need For Help ?</h1>
+            </div>
+        </header>
+    </div>
+    <main>
+
+        <button id="themeToggle">🌙 Dark Mode</button>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const toggleButton = document.getElementById("themeToggle");
+                const body = document.body;
+
+                if (localStorage.getItem("theme") === "dark") {
+                    body.classList.add("dark-mode");
+                    toggleButton.textContent = "☀️ Light Mode";
+                }
+
+                toggleButton.addEventListener("click", function () {
+                    body.classList.toggle("dark-mode");
+
+                    if (body.classList.contains("dark-mode")) {
+                        localStorage.setItem("theme", "dark");
+                        toggleButton.textContent = "☀️ Light Mode";
+                    } else {
+                        localStorage.setItem("theme", "light");
+                        toggleButton.textContent = "🌙 Dark Mode";
+                    }
+                });
+            });
+
+        </script>
+        <div class="aboutus-titles">
+            <h2><span id="dash">-</span>Welcome to WARM's Help Center</h2>
+        </div>
+        <div class="aboutus-descriptions">
+            <p>Welcome to the Help Center of the War Aid Relief Mission (WARM). Here, you will find all the necessary
+                information on how to use our website effectively, whether you are a donor, a person in need, or looking
+                to
+                contribute in other ways. We are here to guide you through the process of offering and receiving help
+                during
+                times of crisis.</p>
+        </div>
+        <div class="aboutus-titles">
+            <h2><span id="dash">-</span>How WARM Can Help You</h2>
+        </div>
+        <div class="aboutus-descriptions">
+            <p>WARM offers a wide range of services that can assist you during difficult times. Here are the key
+                features that you can use:</p>
+            <div id="features-list">
+                <ul>
+                    <li>
+                        <h3>1. Housing Assistance</h3>
+                        <p>If you have a home or a space available and want to help, you can list it on our platform.
+                            People displaced by the war can use it to find shelter. This can be a temporary solution for
+                            families and individuals looking for a safe space during the crisis.</p>
+                    </li>
+                    <li>
+                        <h3>2. Individual Initiatives</h3>
+                        <p>Join or create individual initiatives to make a positive impact. Whether you’re organizing a
+                            community event, a fundraiser, or a local effort to gather supplies, our platform connects
+                            you with people who are eager to contribute to such initiatives.</p>
+                    </li>
+                    <li>
+                        <h3>3. Testimonial Sharing</h3>
+                        <p>Share your experiences with WARM, whether as a donor or as someone who has benefited from our
+                            services. Your story can inspire others to get involved and show the tangible impact of
+                            collective efforts.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="aboutus-descriptions">
+            <p><i>Remember that very small act of kindness can create a ripple of change. Whether it’s a shelter, or
+                    simply
+                    sharing a story, your contribution holds the power to transform lives. When we come together, even
+                    the
+                    smallest gesture can make a world of difference to someone in need. Every hand extended in help
+                    brings
+                    hope, and every bit of support strengthens the foundation of resilience. No matter how small it may
+                    seem, your help truly matters and can change someone’s world.</i></p>
+        </div>
+
+    </main>
+    <footer>
+        <table id="footer-table">
+            <tr>
+                <td id="footer-contact-info">
+                    <h3>Contact Info</h3>
+                    <p>Telephone: <a href="tel:76592763">+961 76 592 763</a> &nbsp; <a href="tel:70347682">+961 70 347
+                            682</a></p>
+                    <p>E-mail: <a href="mailto:warm3755@gmail.com">WARM@gmail.com</a></p>
+                </td>
+                <td id="footer-dicover-more">
+                    <h3>Discover More</h3>
+                    <p><a href="AboutUs.html">About Us</a></p>
+                </td>
+                <td id="footer-get-benefited">
+                    <h3>Get Benefited From</h3>
+                    <p><a href="IndividiualInitiatives.html">Individual Initiatives</a></p>
+                    <p><a href="rent.html">Rent Houses</a></p>
+                </td>
+                <td id="footer-guideliness">
+                    <h3>Guidelines</h3>
+                    <p><a href="help.html" target="_blank">In Need For Help?</a></p>
+                    <p><a href="RentOut.html" target="_blank">Want to Rent Out?</a></p>
+                    <p><a href="testimonial.html" target="_blank">Want To Share A Testimonial?</a></p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-logo">
+                    <img src="../assets/images/LOGO.png" alt="LOGO" width="150" height="150">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-copyright">
+                    <p>&copy; WARM 2024. All Rights Reserved.</p>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" id="footer-social-links">
+                    <a href="https://www.facebook.com/share/1DnEwRhPGP/"><img src="../assets/images/facebook.png" alt="facebook"
+                            width="30" height="30"></a>
+                    <a href="https://x.com/WARM_2024"><img src="../assets/images/X.png" alt="X" width="30" height="30"></a>
+                    <a href="https://www.youtube.com/@WAR_AID_RELIEF_MISSION"><img src="../assets/images/youtube.png"
+                            alt="youtube" width="30" height="30"></a>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+
+</html>
